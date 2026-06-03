@@ -1,0 +1,75 @@
+{% extends "patinacao/base.html" %}
+{% block title %}Escolher horário — Patinação{% endblock %}
+{% block content %}
+
+<div id="termoModal" class="modal hidden">
+  <div class="modal-content modal-lg">
+    <div id="termoPreview" class="termo-doc"></div>
+    <div class="modal-actions">
+      <button type="button" id="btnAceitarTermo" class="btn-primary">Aceito e confirmar agendamento</button>
+      <button type="button" id="btnCancelarTermo" class="btn-secondary">Voltar</button>
+    </div>
+  </div>
+</div>
+
+<div id="participantModal" class="modal hidden">
+  <div class="modal-content">
+    <h3>Dados do participante</h3>
+    <p id="modalFormErro" class="msg-erro hidden" role="alert"></p>
+    <form id="participantForm">
+      <input type="text" id="pNome" placeholder="Nome completo" required>
+      <div class="field-error" id="errPNome"></div>
+      <input type="text" id="pCpf" placeholder="CPF" required>
+      <div class="field-error" id="errPCpf"></div>
+      <input type="tel" id="pTel" placeholder="Telefone" required>
+      <div class="field-error" id="errPTel"></div>
+      <label>Data de nascimento</label>
+      <input type="date" id="pNasc" required>
+      <div class="field-error" id="errPNasc"></div>
+      <input type="text" id="pApto" placeholder="Apartamento" required>
+      <div class="field-error" id="errPApto"></div>
+      <label for="pTamanho">Tamanho do patins (numeração)</label>
+      <select id="pTamanho" required>
+        <option value="">Selecione o tamanho</option>
+        {% for t in tamanhos_patins %}
+        <option value="{{ t }}">{{ t }}</option>
+        {% endfor %}
+      </select>
+      <p class="field-hint">Use a numeração habitual do calçado (conforme estoque do resort).</p>
+      <div class="field-error" id="errPTamanho"></div>
+      <div id="guardianSection" class="hidden">
+        <p class="minor-notice">Menor de idade: preencha o responsável legal.</p>
+        <input type="text" id="pRespNome" placeholder="Nome do responsável">
+        <div class="field-error" id="errPRespNome"></div>
+        <input type="text" id="pRespCpf" placeholder="CPF do responsável">
+        <div class="field-error" id="errPRespCpf"></div>
+      </div>
+      <div class="experiencia-row">
+        <span>Experiência em patinação:</span>
+        <label><input type="radio" name="experiencia" value="sim"> Sim</label>
+        <label><input type="radio" name="experiencia" value="nao" checked> Não</label>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="cancelParticipant" class="btn-secondary">Cancelar</button>
+        <button type="submit" class="btn-primary">Ver termo e confirmar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card" id="dateCard">
+  <h2>Escolha a data</h2>
+  <input type="date" id="dataSelecionada">
+  <p class="hint" id="hospedeInfo"></p>
+</div>
+
+<div id="listaHorarios"></div>
+<p id="msgErro" class="msg-erro hidden"></p>
+
+{% endblock %}
+{% block scripts %}
+<script>
+  window.PATINACAO_CSRF = "{{ csrf_token }}";
+</script>
+<script src="/static/patinacao/js/agendar.js"></script>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "patinacao/base.html" %}
+{% block title %}Agendamento — Patinação{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Patinação na Pista</h1>
+  <p class="subtitle">Agende seu horário durante a hospedagem</p>
+
+  <input type="text" id="idxNome" placeholder="Nome completo" required>
+  <input type="tel" id="idxTel" placeholder="WhatsApp — Ex.: +55 11 99999-9999" required>
+  <input type="text" id="idxApto" placeholder="Apartamento" required>
+  <label>Entrada na hospedagem</label>
+  <input type="date" id="idxEntrada" required>
+  <label>Saída da hospedagem</label>
+  <input type="date" id="idxSaida" required>
+
+  <button type="button" id="btnEntrar">Continuar para agendamento</button>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/patinacao/js/hospede_index.js"></script>
+{% endblock %}

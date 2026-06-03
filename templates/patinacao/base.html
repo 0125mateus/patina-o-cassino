@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Patinação — Cassino Resort{% endblock %}</title>
+  <link rel="stylesheet" href="/static/patinacao/css/style.css">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <img src="/static/patinacao/img/logo-cassino.png" alt="Cassino All Inclusive Resort">
+    <p class="tagline">Poços de Caldas</p>
+  </header>
+  <div class="suits-deco" aria-hidden="true">
+    <span class="green">♣</span>
+    <span class="red">♥</span>
+    <span class="red">♠</span>
+    <span class="green">♦</span>
+  </div>
+  <div class="{% block wrap_class %}page-wrap{% endblock %}">
+    {% block content %}{% endblock %}
+  </div>
+  <footer class="site-footer">Cassino All Inclusive Resort · Patinação</footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

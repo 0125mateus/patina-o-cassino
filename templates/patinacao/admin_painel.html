@@ -1,0 +1,31 @@
+{% extends "patinacao/base.html" %}
+{% block title %}Painel — Patinação{% endblock %}
+{% block wrap_class %}page-wrap page-wrap-wide{% endblock %}
+{% block content %}
+<div class="card card-wide">
+  <div class="admin-header">
+    <h2>Agendamentos — Patinação</h2>
+    <div>
+      <a href="{% url 'admin_logout' %}" class="btn-secondary btn-sm">Sair</a>
+      <a href="/django-admin/" class="btn-secondary btn-sm">Django Admin</a>
+    </div>
+  </div>
+  <label>Data</label>
+  <input type="date" id="adminData">
+  <p class="hint">Atualização automática a cada 5 segundos</p>
+</div>
+
+<div id="estoquePainel" class="estoque-painel hidden">
+  <h3>Estoque por tamanho — <span id="estoqueHorarioLabel"></span></h3>
+  <div id="estoqueGrid" class="estoque-grid"></div>
+</div>
+
+<div id="slotsResumo" class="slots-resumo"></div>
+<div id="listaAgendamentos" class="lista-admin"></div>
+{% endblock %}
+{% block scripts %}
+<script>
+  window.PATINACAO_CSRF = "{{ csrf_token }}";
+</script>
+<script src="/static/patinacao/js/admin_painel.js"></script>
+{% endblock %}

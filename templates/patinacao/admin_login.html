@@ -1,0 +1,16 @@
+{% extends "patinacao/base.html" %}
+{% block title %}Login — Recreação{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Painel da Recreação</h2>
+  <form method="post">
+    {% csrf_token %}
+    {% if form.errors %}
+      <p class="msg-erro">Usuário ou senha inválidos.</p>
+    {% endif %}
+    <input type="text" name="username" placeholder="Usuário" required autofocus>
+    <input type="password" name="password" placeholder="Senha" required>
+    <button type="submit" class="btn-primary">Entrar</button>
+  </form>
+</div>
+{% endblock %}
