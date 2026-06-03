@@ -1,3 +1,5 @@
 Django>=5.0,<7
 psycopg[binary]>=3.1
 python-dotenv>=1.0
+gunicorn>=22.0
+whitenoise>=6.5
